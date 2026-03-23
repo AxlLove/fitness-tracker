@@ -64,7 +64,6 @@ func meanSpeed(steps int, height float64, duration time.Duration) float64 {
 }
 
 func TrainingInfo(data string, weight, height float64) (string, error) {
-	// TODO: реализовать функцию
 	var spentCalories float64
 	var result string
 	steps, action, duration, err := parseTraining(data)
@@ -100,8 +99,12 @@ func RunningSpentCalories(steps int, weight, height float64, duration time.Durat
 		return .0, fmt.Errorf("steps must be positive, got %d", steps)
 	}
 
-	if weight <= .0 || height <= .0 {
-		return .0, fmt.Errorf("weight or height must be positive, got: \n (weight: %.2f), (height: %.2f)", weight, height)
+	if weight <= .0 {
+		return .0, fmt.Errorf("weight must be positive, got: \n (weight: %.2f)", weight)
+	}
+
+	if height <= 0 {
+		return .0, fmt.Errorf("height must be positive, got: (height: %.2f)", height)
 	}
 
 	if duration <= 0 {
